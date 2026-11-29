@@ -308,6 +308,7 @@
     const intro = make("div",null,"matrix-intro");
     text(intro,"strong","Browse registered files first");
     text(intro,"p","The gallery shows registered files only. Switch to Full list to inspect every standard category, including empty slots."); const intake=text(intro,"a","Open this project’s intake journal ↗","detail-project-link");intake.href="./intake.html?project="+encodeURIComponent(p.project_id);
+    if(p.document_count>0||state.data.resources.some(r=>r.project_id===p.project_id&&String(r.format).toUpperCase()==="PDF"&&(r.group==="drawings"||(r.group==="calculations"&&/estimate|boq|cost/i.test((r.document_slot||"")+" "+r.title))))){const carousel=text(intro,"a","Open document carousel ↗","detail-project-link");carousel.href="./resources/project-documents.html?project="+encodeURIComponent(p.project_id);}
     root.append(intro);
     if(p.project_id.startsWith("JPENT-ASTAM-")) { const notice=make("aside",null,"project-context-note");text(notice,"strong","Astam Village · pre-purchase feasibility");text(notice,"p","Purchase on HOLD · original JP Enterprise sources · approval unverified · permanent PRJ ID pending.");const guide=text(notice,"a","View existing feasibility research ↗");guide.href="./feasibility/";root.append(notice); }
     const stack = make("div",null,"group-stack");
@@ -346,8 +347,8 @@
         slotCard.append(slotTitle);
         const content=make("div",null,"slot-contents");
         if (group.key === "project-packets" && hasPackets && packetMatches) {
-          galleryEntries.push({packet:true,format:"PDF",slot:slot.label,title:"A/B/C client documents · "+p.document_count+" linked PDFs",url:"./resources/project-documents.html?project="+encodeURIComponent(p.project_id)});
-          const a=text(content,"a","Open A/B/C documents · "+p.document_count+" linked PDFs","packet-link");
+          galleryEntries.push({packet:true,format:"PDF",slot:slot.label,title:"Client document carousel · "+p.document_count+" linked PDFs",url:"./resources/project-documents.html?project="+encodeURIComponent(p.project_id)});
+          const a=text(content,"a","Open document carousel · "+p.document_count+" linked PDFs","packet-link");
           a.href="./resources/project-documents.html?project="+encodeURIComponent(p.project_id);
         } else if (matched.length) {
           for (const r of matched) {
