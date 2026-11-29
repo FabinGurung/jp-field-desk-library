@@ -41,7 +41,7 @@
    const actions=put(pane,"div",null,"project-owned-actions");
    if(rs.length||ds.length){
      link(actions,"Browse all original files in Desk Resources →","./?project="+encodeURIComponent(p.project_id),"project-source");
-     if(ds.length)link(actions,"Open client document packet →","./resources/project-documents.html?project="+encodeURIComponent(p.project_id),"project-source");
+     if(ds.length||rs.some(r=>String(r.format).toUpperCase()==="PDF"&&(r.group==="drawings"||(r.group==="calculations"&&/estimate|boq|cost/i.test((r.document_slot||"")+" "+r.title)))))link(actions,"Open document carousel →","./resources/project-documents.html?project="+encodeURIComponent(p.project_id),"project-source");
      put(actions,"p","The file gallery is the single detailed browser, with original Drive links and revision warnings.");
    }else put(actions,"p","No files are registered for this project yet. Check the original project folder or document owner.","no-file");
    if(p.project_id==="JPENT-ASTAM-2026-01"){
