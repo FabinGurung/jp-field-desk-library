@@ -141,8 +141,29 @@ async function qa() {
     assert.match(await mobile.locator("#workspace").innerText(),/Site B/);
     await mobile.goto(ROOT + "/resources/project-documents.html?project=PRJ-000029", {waitUntil:"domcontentloaded"});
     await mobile.locator("#load-status").waitFor();
-    await mobile.waitForFunction(() => document.getElementById("load-status").textContent.includes("Document list updated"));
+    await mobile.locator("#doc-select").waitFor();
     assert.match(await mobile.locator("#project-name").textContent(),/Site C/);
+    // Synthetic bilingual packet plus BOQ and editable source; no private Drive IDs.
+    const pid="PRJ-000029", file=(id)=>"https://drive.google.com/file/d/"+id+"/view";
+    const pdf=(role,language,id,title)=>({project_id:pid,role,language,drive_file_id:id,drive_url:file(id),title,version:"v2",pages:"2",approval:"Unsigned"});
+    const docs=[pdf("A","en","SyntheticAgreementEnglish","Agreement"),pdf("A","ne","SyntheticAgreementNepali","निर्माण कार्य सम्झौता"),pdf("B","source","SyntheticDrawingsOriginal","Drawings"),pdf("C","en","SyntheticMaterialsEnglish","Materials"),pdf("C","ne","SyntheticMaterialsNepali","सामग्री विवरण")];
+    const resources=[{project_id:pid,format:"PDF",group:"calculations",document_slot:"Cost estimate",title:"BOQ estimate V05",url:file("SyntheticBOQEstimatePDF")},{project_id:pid,format:"PDF",group:"drawings",document_slot:"Drawings",title:"Duplicate drawing",url:file("SyntheticDrawingsOriginal")},{project_id:pid,format:"ZIP",document_slot:"LaTeX source",title:"Nepali editable LaTeX V02",url:file("SyntheticLatexSourceZIP")}];
+    await mobile.route("**/document-packets.json",route=>route.fulfill({json:{schema_version:"1.0.0",projects:[{project_id:pid,name:"Site C"}],documents:docs}}));
+    await mobile.route("**/catalog.json",route=>route.fulfill({json:{schema_version:"2.0.0",projects:[],resources}}));
+    await mobile.route("https://drive.google.com/file/d/**",route=>route.fulfill({body:"Permission-controlled PDF preview fixture"}));
+    await mobile.goto(ROOT+"/resources/project-documents.html?project="+pid+"&lang=ne&role=D",{waitUntil:"domcontentloaded"});
+    await mobile.locator("#doc-select").waitFor();
+    assert.equal(await mobile.locator("#doc-select option").count(),4);
+    assert.equal(await mobile.locator("#open-preview").getAttribute("href"),file("SyntheticBOQEstimatePDF"));
+    assert.equal(await mobile.locator(".edition-row a").count(),6);
+    assert.equal(await mobile.locator('a[href="'+file("SyntheticLatexSourceZIP")+'"]').count(),1);
+    await mobile.locator("#en").click();
+    await mobile.locator("#doc-select").selectOption("0");
+    assert.equal(await mobile.locator("#open-preview").getAttribute("href"),file("SyntheticAgreementEnglish"));
+    await mobile.locator("#ne").click();
+    await mobile.locator("#doc-select").selectOption("0");
+    assert.equal(await mobile.locator("#open-preview").getAttribute("href"),file("SyntheticAgreementNepali"));
+    assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),"Document carousel mobile overflow");
     if (errors.length) throw new Error("Browser console errors: " + errors.join(" | "));
     console.log("Browser QA PASS: normalized empty slots, source-linked records, workspaces, finance boundaries, desktop/mobile overflow, legacy packet URL.");
   } finally {
