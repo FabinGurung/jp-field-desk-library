@@ -61,7 +61,7 @@ async function qa() {
     assert.equal(await page.locator(".company-card").count(),3);
     await page.goto(ROOT + "/projects.html", {waitUntil:"domcontentloaded"});
     await page.locator(".project-card").first().waitFor();
-    assert.equal(await page.locator(".project-card").count(),29);
+    assert.equal(await page.locator(".project-card").count(),32);
     assert.match(await page.locator("#project-provenance").innerText(),/Google Drive/i);
     assert.match(await page.locator("#project-provenance").innerText(),/dated reviewed snapshot \(not a verified live refresh\)/i);
     await page.locator("#project-query").fill("Narayani");
@@ -70,7 +70,7 @@ async function qa() {
     assert.match(await page.locator("#project-detail-body").innerText(),/Narayani/i);
     assert.doesNotMatch(await page.locator("#project-detail-body").innerText(),/PRJ-000007|project_id|record_id|source readback/i);
     await page.locator("#clear-project-filters").click();
-    assert.equal(await page.locator(".project-card").count(),29);
+    assert.equal(await page.locator(".project-card").count(),32);
     await page.goto(ROOT + "/intake.html", {waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>document.getElementById("intake-status").textContent.includes("No links are available"));
     assert.equal(await page.locator(".intake-card").count(),0); // synthetic preview has no live identity proof

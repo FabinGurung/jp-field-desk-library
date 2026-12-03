@@ -11,14 +11,14 @@ from publish_library import SITE_FILES
 ROOT=Path(__file__).resolve().parents[1]
 
 class ProjectDirectoryTests(unittest.TestCase):
-    def test_29_public_projects_baseline_and_retired_alias(self):
+    def test_public_projects_baseline_and_retired_alias(self):
         data=json.loads((ROOT/"site/projects-register.baseline.json").read_text(encoding="utf-8"))
         projects=data["projects"]
-        self.assertEqual(len(projects),29)
-        self.assertEqual(len({p["project_id"] for p in projects}),29)
+        self.assertEqual({p['project_id'] for p in projects}, {f'PRJ-{i:06d}' for i in range(1,34)}-{'PRJ-000030'})
+        self.assertEqual(len({p["project_id"] for p in projects}),len(projects))
         self.assertNotIn("PRJ-000030",{p["project_id"] for p in projects})
-        self.assertEqual(sum(p["company_id"]=="ORG-000001" for p in projects),27)
-        self.assertEqual(sum(p["company_id"]=="ORG-000002" for p in projects),2)
+        self.assertEqual(sum(p["company_id"]=="ORG-000001" for p in projects),29)
+        self.assertEqual(sum(p["company_id"]=="ORG-000002" for p in projects),3)
         self.assertTrue(all(p["name"] and p["project_id"].startswith("PRJ-") for p in projects))
         for f in ("projects.html","projects.js","assets/css/project-guide.css",
                   "projects-register.baseline.json",
@@ -29,7 +29,7 @@ class ProjectDirectoryTests(unittest.TestCase):
             with patch.dict("os.environ",{"GOOGLE_ACCESS_TOKEN":""}):
                 count=publish_project_directory(folder,"2026-11-18")
             payload=json.loads((Path(folder)/"projects-directory.json").read_text())
-            self.assertEqual(count,29)
+            self.assertEqual(count,len(json.loads((ROOT/"site/projects-register.baseline.json").read_text())["projects"]))
             self.assertEqual(payload["publication_method"],"DATED_OWNER_REVIEWED_FALLBACK")
             self.assertTrue(payload["no_documents_inferred"])
     def test_access_failure_is_classified_without_exposing_source(self):
