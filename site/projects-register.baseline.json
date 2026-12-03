@@ -3,7 +3,7 @@
   "kind": "OWNER_REVIEWED_PUBLIC_PROJECT_SNAPSHOT",
   "source_sheet_id": "1JqzjBNBCT_AAIBkuGsIR5VBOJ3_HyifdPDc7K_jF5Bo",
   "source_tab": "projects",
-  "reviewed_on": "2026-11-18",
+  "reviewed_on": "2026-12-03",
   "note": "Public-flagged canonical project names and identifiers only. No private Drive links, coordinates, personnel, or inferred document approvals. PRJ-000030 is retired and omitted. Pages publisher independently attempts an authenticated live read for refresh.",
   "projects": [
     {
@@ -323,6 +323,39 @@
       "status": "Unspecified",
       "category": "",
       "verification": "USER_CONFIRMED_NAME_AND_COORDINATES__LEGAL_UNVERIFIED",
+      "data_quality": "WARNING"
+    },
+    {
+      "project_id": "PRJ-000031",
+      "name": "05 Yem Kumari Poudel",
+      "company_project_code": "REB-004",
+      "company_id": "ORG-000002",
+      "company": "Rohini Engineering and Builders Pvt Ltd",
+      "status": "Planned",
+      "category": "RESIDENTIAL",
+      "verification": "USER_CONFIRMED_NAME_AND_LOCATION__LEGAL_UNVERIFIED",
+      "data_quality": "WARNING"
+    },
+    {
+      "project_id": "PRJ-000032",
+      "name": "Bhuwan Rana",
+      "company_project_code": "FBL-028",
+      "company_id": "ORG-000001",
+      "company": "Fishtail Builders Pvt Ltd",
+      "status": "Unspecified",
+      "category": "RESIDENTIAL",
+      "verification": "USER_CONFIRMED_CLIENT_COMPANY__LOCATION_FROM_DRAWINGS",
+      "data_quality": "WARNING"
+    },
+    {
+      "project_id": "PRJ-000033",
+      "name": "18 Suraj Giri",
+      "company_project_code": "FBL-029",
+      "company_id": "ORG-000001",
+      "company": "Fishtail Builders Pvt Ltd",
+      "status": "Planned",
+      "category": "RESIDENTIAL",
+      "verification": "USER_CONFIRMED_COMPANY__DRAWING_IDENTITY",
       "data_quality": "WARNING"
     }
   ]
