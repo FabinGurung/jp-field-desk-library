@@ -45,12 +45,12 @@ def install(site, slug):
     if slug == 'jp-field-desk-library':
         approved = {
             'https://docs.google.com/spreadsheets/d/1e019Jac4lDveZ2glXMph4RLHivqPFEachbcNi-R1DZk/edit',
-            '/jp-field-desk-library/resources/project-documents.html',
+            '/jp-field-desk-library/projects.html',
             'https://drive.google.com/drive/u/0/search?q=jp-field-desk-library',
         }
         if len(cards) != len(approved) or {card['url'] for card in cards} != approved:
             raise ValueError('Unapproved or duplicated Desk gallery source')
-        if not (site / 'resources/project-documents.html').is_file():
+        if not (site / 'projects.html').is_file():
             raise ValueError('Missing gallery internal target')
     verified = 0
     for page in site.rglob('*.html'):
