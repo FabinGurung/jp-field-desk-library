@@ -10,6 +10,7 @@
   const text = (parent, tag, value, cls) => { const child = make(tag, value, cls); parent.append(child); return child; };
   const safeDrive = url => /^https:\/\/drive\.google\.com\/(?:file\/d\/[A-Za-z0-9_-]+\/view|drive\/folders\/[A-Za-z0-9_-]+)$/.test(url || "");
   const state = { data: null, packets:{documents:[]}, selectedItem:null, initialFamily:"", company: "", project: "", selected: "", query: "", facets: {}, facetsProject: "", fileView: "gallery" };
+  const railObservers=[];
   const params = new URLSearchParams(location.search);
   state.company = params.get("company") || "";
   state.project = params.get("project") || "";
@@ -25,7 +26,7 @@
   function setLocation(company = "", project = "") {
     state.company = company;
     state.project = project;
-    state.selected = ""; state.selectedItem=null;
+    state.selected = ""; state.selectedItem=null; state.initialFamily="";
     state.query = "";
     state.facets = {};
     state.facetsProject = "";
@@ -240,7 +241,7 @@
       return {...item,family,slot,title:label};
     });
   }
-  const itemMatches=item=>item.records.some(r=>facetsMatch(r)&&matches(r.title,r.original_filename,r.document_slot,r.format,r.discipline,r.revision_note,r.approval,r.language,r.role));
+  const itemMatches=item=>item.records.some(r=>facetsMatch(r)&&matches(r.title,r.original_filename,r.document_slot,r.format,r.discipline,r.revision_note,r.approval,r.language,r.role,item.family));
   function chooseFile(item){
     state.selected=item.id; state.selectedItem=item;detail(item);
     document.querySelectorAll(".resource-line").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.record===item.id)));
@@ -284,7 +285,7 @@
     rail.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const t=performance.now();drag.v=(drag.last-e.clientX)/Math.max(1,t-drag.time);drag.last=e.clientX;drag.time=t;rail.scrollLeft=drag.left+drag.x-e.clientX;schedule();});
     function release(e){if(!drag||drag.id!==e.pointerId)return;const v=performance.now()-drag.time<100?drag.v:0;const projected=rail.scrollLeft+Math.max(-rail.clientWidth,Math.min(rail.clientWidth,v*180));drag=null;rail.classList.remove("is-dragging");const center=projected+rail.clientWidth/2;const i=cards.reduce((best,c,j)=>Math.abs(c.offsetLeft+c.offsetWidth/2-center)<Math.abs(cards[best].offsetLeft+cards[best].offsetWidth/2-center)?j:best,0);move(i);}
     rail.addEventListener("pointerup",release);rail.addEventListener("pointercancel",release);rail.addEventListener("focusin",e=>{const i=cards.findIndex(c=>c.contains(e.target));if(i>=0&&i!==active)move(i);});
-    const observer=new ResizeObserver(schedule);observer.observe(rail);shell.refreshGallery=schedule;schedule();
+    const observer=new ResizeObserver(schedule);observer.observe(rail);railObservers.push(observer);shell.refreshGallery=schedule;shell.focusOriginal=url=>{const i=items.findIndex(item=>item.url===url);if(i>=0)move(i,"instant");};schedule();
     return shell;
   }
   function projectResources(){
@@ -305,7 +306,7 @@
       const body=make("div",null,"resource-items slots");
       for(const slot of slots){
         const entries=group.filter(x=>x.slot===slot),section=make("details",null,"resource-slot");section.dataset.slot=slot;section.open=entries.length>0;const h=text(section,"summary",slotLabels[slot]);text(h,"small",entries.length?" · "+entries.length:" · Not registered");const contents=make("div",null,"slot-contents");
-        for(const item of entries){const row=make("div",null,"resource-entry"),btn=text(row,"button",item.title,"resource-line");btn.type="button";btn.dataset.record=item.id;btn.setAttribute("aria-pressed",String(state.selected===item.id));const editions=item.records.map(editionLabel).filter(Boolean);if(editions.length)text(btn,"span",[...new Set(editions)].join(" / "));text(btn,"span",item.format+" · "+(humanLabel("approval",item.approval)||"Status unrecorded"));btn.addEventListener("click",()=>chooseFile(item));addActions(row,item,"resource-open");contents.append(row);}
+        for(const item of entries){const row=make("div",null,"resource-entry"),btn=text(row,"button",null,"resource-line");text(btn,"strong",item.title);btn.type="button";btn.dataset.record=item.id;btn.setAttribute("aria-pressed",String(state.selected===item.id));const editions=item.records.map(editionLabel).filter(Boolean);if(editions.length)text(btn,"span",[...new Set(editions)].join(" / "));text(btn,"span",item.format+" · "+(humanLabel("approval",item.approval)||"Status unrecorded"));btn.addEventListener("click",()=>chooseFile(item));addActions(row,item,"resource-open");contents.append(row);}
         if(!entries.length)text(contents,"p","No "+slotLabels[slot].toLowerCase()+" registered or matching the filters.","slot-empty");section.append(contents);body.append(section);
       }details.append(body);stack.append(details);
     }
@@ -315,10 +316,11 @@
     $("facet-count").textContent=visible.length+" of "+all.length+" distinct originals match · full list shows empty categories";
     const siblings=orderedProjects(state.company),at=siblings.findIndex(x=>x.project_id===p.project_id);const pager=make("nav",null,"page-trail project-pager");pager.setAttribute("aria-label","Previous and next projects");
     for(const [position,label] of [[at-1,"← Previous: "],[at+1,"Next: "]]){const item=siblings[position];if(item){const link=text(pager,"a",label+item.name);link.href="./?project="+encodeURIComponent(item.project_id);}}root.append(pager);
-    if(state.initialFamily){const family=state.initialFamily;state.initialFamily="";requestAnimationFrame(()=>document.getElementById("files-"+family)?.scrollIntoView({block:"start"}));}
+    if(state.initialFamily){const requested=state.initialFamily;state.initialFamily="";const role=({contracts:"A",combined:"B",materials:"C"})[requested],lang=params.get("lang");const item=visible.find(x=>x.records.some(r=>r.role===role&&r.language===lang))||visible.find(x=>x.records.some(r=>r.role===role))||visible.find(x=>x.family===requested);requestAnimationFrame(()=>{if(!item)return;const el=document.getElementById("files-"+item.family);el?.scrollIntoView({block:"start"});el?.focusOriginal?.(item.url);});}
   }
   function render() {
     if (!state.data) return;
+    railObservers.splice(0).forEach(o=>o.disconnect());
     if (!state.company && state.project) {
       const fromLink = state.data.projects.find(p => p.project_id === state.project);
       if (fromLink) state.company = fromLink.company_key;
