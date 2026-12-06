@@ -69,3 +69,5 @@ body.blueprint .project-family>summary{font-size:.86rem;font-weight:800;cursor:p
 .gallery-shell>.group-stack{padding:0 12px 12px}.source-preview{width:100%;height:500px;border:1px solid #c9d9ec;border-radius:10px}.detail-actions button{padding:8px 10px;min-height:40px;border:1px solid #b8cceb;border-radius:8px;background:#fff;color:#194a96;font-weight:700;cursor:pointer}
 @media(max-width:700px){.category-rails{padding:0 8px 8px}.category-carousel .gallery-rail{padding-block:18px 22px;gap:10px}.category-carousel .file-tile{min-height:200px}.category-jump{padding-inline:10px}.source-preview{height:480px}}
 @media(prefers-reduced-motion:reduce){.category-carousel .file-tile{transform:none;transition:none}.gallery-progress span{transition:none}}
+
+.category-carousel .gallery-stage{container-type:inline-size}.category-carousel .gallery-rail{--card-width:min(74cqw,285px);padding-inline:max(14px,calc((100cqw - var(--card-width))/2));scroll-padding-inline:max(14px,calc((100cqw - var(--card-width))/2))}.gallery-cell{flex-basis:var(--card-width)}
