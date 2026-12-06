@@ -36,12 +36,11 @@
    put(pane,"p",(p.status||"Status not verified")+" · "+p.company,"project-meta");
    if(p.verification&&p.verification!=="VERIFIED")put(pane,"p","Some project details still need confirmation.","project-warning");
    const rs=resources(p),ds=docs(p);
-   put(pane,"p",new Set(rs.map(r=>r.url)).size+" distinct file and folder links · "+ds.length+" client documents","project-count-note");
+   put(pane,"p",new Set([...rs.map(r=>r.url),...ds.map(d=>d.drive_url)]).size+" distinct originals · "+(rs.length+ds.length)+" registered references","project-count-note");
    link(pane,"Open project intake journal ↗","./intake.html?project="+encodeURIComponent(p.project_id),"intake-open");
    const actions=put(pane,"div",null,"project-owned-actions");
    if(rs.length||ds.length){
      link(actions,"Browse all original files in Desk Resources →","./?project="+encodeURIComponent(p.project_id),"project-source");
-     if(ds.length||rs.some(r=>String(r.format).toUpperCase()==="PDF"&&(r.group==="drawings"||(r.group==="calculations"&&/estimate|boq|cost/i.test((r.document_slot||"")+" "+r.title)))))link(actions,"Open document carousel →","./resources/project-documents.html?project="+encodeURIComponent(p.project_id),"project-source");
      put(actions,"p","The file gallery is the single detailed browser, with original Drive links and revision warnings.");
    }else put(actions,"p","No files are registered for this project yet. Check the original project folder or document owner.","no-file");
    if(p.project_id==="JPENT-ASTAM-2026-01"){
@@ -85,7 +84,7 @@
      btn.setAttribute("aria-pressed",String(state.selected===p.project_id));
      const header=put(btn,"div",null,"project-card-heading");
      put(header,"strong",p.name);put(header,"small",p.status||"Project");
-     const counts=new Set(resources(p).map(r=>r.url)).size+docs(p).length;
+     const counts=new Set([...resources(p).map(r=>r.url),...docs(p).map(d=>d.drive_url)]).size;
      put(btn,"span",p.company+" · "+p.status,"project-card-meta");
      put(btn,"span",counts?counts+" available file links":"No files listed yet","project-card-evidence");
      btn.addEventListener("click",()=>details(p));
