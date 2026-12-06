@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "registered_on": "2026-11-25",
+  "registered_on": "2026-12-06",
   "access": "DRIVE_PERMISSION_REQUIRED",
   "entries": [
     {
@@ -122,6 +122,18 @@
     {
       "project_id": "PRJ-000029",
       "document_id": "1cJeK_OB2piicYJYg83Hx9QnOO-zeXnIDZNLRpZuaF1s"
+    },
+    {
+      "project_id": "PRJ-000031",
+      "document_id": "1jeqCdv9esnW1Gxnjz--mhHVUgxUvraumKlTSvNZKMho"
+    },
+    {
+      "project_id": "PRJ-000032",
+      "document_id": "18J1FeE4CtN87yJ06zpuv34IhZ3HZiwjTO3ZSrTxM20A"
+    },
+    {
+      "project_id": "PRJ-000033",
+      "document_id": "1p_aLpG8Kf_jjYFfChjd8FrsTzwRNxAMeAtmOYVJZAQ8"
     }
   ]
 }
