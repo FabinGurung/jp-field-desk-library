@@ -49,3 +49,25 @@ body.blueprint :is(.resource-open,.source-button,.matrix-intro,.project-owned-ac
 @media(prefers-reduced-motion:reduce){.file-tile{transform:none;transition:none}.gallery-rail{scroll-behavior:auto!important}}
 
 body.blueprint .project-family>summary{font-size:.86rem;font-weight:800;cursor:pointer;color:#1c467d;margin-bottom:8px}body.blueprint .project-family>summary small{font-size:.72rem;font-weight:600;color:#526781}body.blueprint .project-inspector .intake-open{margin:8px 0 12px}.gallery-rail{--card-w:min(290px, 76cqw);container-type:inline-size;padding-inline:16px;scroll-padding-inline:16px}.file-tile{flex-basis:min(290px,78%)}
+
+/* Grouped, native-scroll cover-flow. Untransformed cells give stable scroll geometry. */
+.category-jump{display:flex;gap:7px;flex-wrap:wrap;padding:8px 16px 14px;border-bottom:1px solid #d9e3f0}
+.category-jump button{min-height:38px;padding:7px 11px;border:1px solid #c2d1e5;border-radius:999px;background:#f5f8fd;color:#284d7e;font:700 .76rem system-ui;cursor:pointer}
+.category-rails{padding:0 12px 12px;min-width:0}.category-carousel{margin:15px 0 20px;border:1px solid #c9d9ec;border-radius:16px;overflow:hidden;scroll-margin-top:18px;background:white;min-width:0}
+.category-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}.category-head h3{margin:0;font-size:1.03rem;color:#193964}.category-head span{font-size:.75rem;color:#546b86;white-space:nowrap}
+.category-carousel .gallery-stage{padding:0;background:radial-gradient(ellipse at 50% 60%,#fff 0%,#e8effa 65%,#dce7f6 100%)}
+.category-carousel .gallery-rail{position:relative;display:flex;gap:12px;padding:22px max(14px,calc((100% - min(74%, 285px))/2)) 28px;scroll-padding-inline:max(14px,calc((100% - min(74%, 285px))/2));scroll-snap-type:x mandatory;scroll-behavior:auto;container-type:normal;perspective:720px;cursor:grab;scrollbar-width:none;touch-action:pan-x pan-y;align-items:stretch}
+.category-carousel .gallery-rail::-webkit-scrollbar{display:none}
+.category-carousel .gallery-rail.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.gallery-cell{flex:0 0 min(74%,285px);min-width:0;scroll-snap-align:center;display:flex;perspective:650px}
+.category-carousel .file-tile{flex:1 1 auto;width:100%;min-height:218px;scroll-snap-align:none;transform:translateY(var(--lift,0px)) rotateY(var(--tilt,0deg)) scale(var(--scale,1));transition:border-color .15s ease,box-shadow .15s ease;box-shadow:0 14px 27px #173a6927}
+.category-carousel .file-tile[data-active=true]{border:1.5px solid #265fb2;box-shadow:0 15px 30px #183c752e}
+.category-carousel .file-tile .file-icon{width:44px;height:48px;font-size:.73rem}
+.category-carousel .file-warning{font-size:.7rem;overflow-wrap:anywhere}
+.gallery-progress{height:4px;border-radius:99px;background:#e0e8f4;flex:1;max-width:140px;overflow:hidden}.gallery-progress span{display:block;height:100%;background:#3264a9;border-radius:99px;transition:width .15s ease}
+.gallery-counter{font-variant-numeric:tabular-nums}.category-carousel .gallery-arrows button{font-size:1.15rem;min-width:44px;padding:6px}
+.gallery-shell>.group-stack{padding:0 12px 12px}.source-preview{width:100%;height:500px;border:1px solid #c9d9ec;border-radius:10px}.detail-actions button{padding:8px 10px;min-height:40px;border:1px solid #b8cceb;border-radius:8px;background:#fff;color:#194a96;font-weight:700;cursor:pointer}
+@media(max-width:700px){.category-rails{padding:0 8px 8px}.category-carousel .gallery-rail{padding-block:18px 22px;gap:10px}.category-carousel .file-tile{min-height:200px}.category-jump{padding-inline:10px}.source-preview{height:480px}}
+@media(prefers-reduced-motion:reduce){.category-carousel .file-tile{transform:none;transition:none}.gallery-progress span{transition:none}}
+
+.category-carousel .gallery-stage{container-type:inline-size}.category-carousel .gallery-rail{--card-width:min(74cqw,285px);padding-inline:max(14px,calc((100cqw - var(--card-width))/2));scroll-padding-inline:max(14px,calc((100cqw - var(--card-width))/2))}.gallery-cell{flex-basis:var(--card-width)}

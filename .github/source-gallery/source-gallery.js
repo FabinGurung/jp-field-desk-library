@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const config = {"cards": [{"title": "Project Resources", "kind": "Google Sheet", "url": "https://docs.google.com/spreadsheets/d/1e019Jac4lDveZ2glXMph4RLHivqPFEachbcNi-R1DZk/edit"}, {"title": "Project documents", "kind": "Source directory", "url": "/jp-field-desk-library/resources/project-documents.html"}, {"title": "Desk Resources catalogue", "kind": "Google Drive · sign in", "url": "https://drive.google.com/drive/u/0/search?q=jp-field-desk-library"}]};
+  const config = {"cards": [{"title": "Project Resources", "kind": "Google Sheet", "url": "https://docs.google.com/spreadsheets/d/1e019Jac4lDveZ2glXMph4RLHivqPFEachbcNi-R1DZk/edit"}, {"title": "Project file library", "kind": "Source directory", "url": "/jp-field-desk-library/projects.html"}, {"title": "Desk Resources catalogue", "kind": "Google Drive · sign in", "url": "https://drive.google.com/drive/u/0/search?q=jp-field-desk-library"}]};
   if (!config.cards?.length || document.querySelector('jp-source-gallery')) return;
 
   const component = document.createElement('jp-source-gallery');
