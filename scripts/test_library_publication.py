@@ -3,10 +3,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from publish_library import build, verified_drive_url
+from publish_library import build, verified_drive_url, resource_group
 
 
 class LibraryPublicationTest(unittest.TestCase):
+    def test_working_drawings_are_a_separate_presentation_group(self):
+        self.assertEqual(resource_group({"category": "working_drawings", "document_slot": "Site setting-out"}), "working-drawings")
+        self.assertEqual(resource_group({"category": "issued_reports", "document_slot": "Structural drawing"}), "drawings")
+
     def test_verified_drive_links_match_id_and_mime_type(self):
         file_id = "SyntheticApprovedOutput"
         folder = f"https://drive.google.com/drive/folders/{file_id}"
