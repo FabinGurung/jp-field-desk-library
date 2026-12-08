@@ -197,6 +197,7 @@
 
   // One original URL per project, with all registered roles retained.
   const families = [
+    ["working-drawings","Working Drawings",["working-drawing-pdf"]],
     ["architecture","Architectural drawings",["architectural-pdf","architectural-dwg","architectural-other"]],
     ["structure","Structural drawings",["structural-pdf","structural-dwg","structural-other"]],
     ["combined","Combined discipline drawings",["combined-drawings"]],
@@ -209,7 +210,7 @@
     ["folders","Original folders",["project-source-folders"]],
     ["other","Other references",["other-references"]]
   ];
-  const slotLabels={"architectural-pdf":"Architectural drawings · PDF","architectural-dwg":"Architectural drawings · DWG","architectural-other":"Other architectural files","structural-pdf":"Structural drawings · PDF","structural-dwg":"Structural drawings · DWG","structural-other":"Other structural files","combined-drawings":"Combined or unclassified drawings","mep":"MEP / sanitary","agreements":"Agreements and editable contract sources","materials":"Material schedules","estimates":"Cost estimates / BOQ / calculations","etabs-e2k":"ETABS · E2K","etabs-edb":"ETABS · EDB","sketchup-skp":"SketchUp · SKP","other-models":"Other models","geotechnical":"Geotechnical / soil reports","other-reports":"Other reports","project-source-folders":"Original source folders","other-references":"Other files"};
+  const slotLabels={"working-drawing-pdf":"Site-facing PDF drawings","architectural-pdf":"Architectural drawings · PDF","architectural-dwg":"Architectural drawings · DWG","architectural-other":"Other architectural files","structural-pdf":"Structural drawings · PDF","structural-dwg":"Structural drawings · DWG","structural-other":"Other structural files","combined-drawings":"Combined or unclassified drawings","mep":"MEP / sanitary","agreements":"Agreements and editable contract sources","materials":"Material schedules","estimates":"Cost estimates / BOQ / calculations","etabs-e2k":"ETABS · E2K","etabs-edb":"ETABS · EDB","sketchup-skp":"SketchUp · SKP","other-models":"Other models","geotechnical":"Geotechnical / soil reports","other-reports":"Other reports","project-source-folders":"Original source folders","other-references":"Other files"};
   function packetResource(d,p){
     return {id:d.document_id,project_id:p.project_id,project:p.name,group:"project-packets",document_slot:({A:"Construction agreement",B:"Drawing packet",C:"Materials schedule"})[d.role]||"Client document",discipline:({A:"Contract documentation",B:"Drawing documentation",C:"Materials & workmanship"})[d.role]||"Client document",format:"PDF",title:d.title,url:d.drive_url,approval:d.approval,revision_note:d.version,access:d.access,original_filename:"",packet:true,role:d.role,language:d.language,version:d.version,pages:d.pages};
   }
@@ -225,7 +226,8 @@
       const rec=item.records, roles=rec.filter(r=>r.packet), fmt=String(item.format).toUpperCase(), desc=rec.map(r=>[r.document_slot,r.discipline,r.title].join(" ")).join(" ").toLowerCase();
       const hasArch=/architect|architecture/.test(desc),hasStr=/structur/.test(desc),hasMep=/mep|sanitary|septic/.test(desc), drawing=rec.some(r=>r.group==="drawings"||r.role==="B");
       let family="other",slot="other-references";
-      if(fmt==="FOLDER"){family="folders";slot="project-source-folders";}
+      if(rec.some(r=>r.group==="working-drawings")){family="working-drawings";slot="working-drawing-pdf";}
+      else if(fmt==="FOLDER"){family="folders";slot="project-source-folders";}
       else if(roles.some(r=>r.role==="A")||/construction agreement|contract documentation|latex|agreement/.test(desc)){family="contracts";slot="agreements";}
       else if(roles.some(r=>r.role==="C")||/materials and workmanship|material schedule/.test(desc)){family="materials";slot="materials";}
       else if(["E2K","EDB","SKP","IFC"].includes(fmt)||rec.some(r=>r.group==="models")){family="models";slot=({E2K:"etabs-e2k",EDB:"etabs-edb",SKP:"sketchup-skp"})[fmt]||"other-models";}
