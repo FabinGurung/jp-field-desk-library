@@ -16,7 +16,7 @@ SOURCES = {
 }
 ACCESS_MODES = {"PUBLIC_LINK", "DRIVE_PERMISSION_REQUIRED"}
 ADMISSION = {"LEGACY_PUBLIC_ROUTE", "OWNER_REVIEWED_PUBLIC_LINK"}
-SITE_FILES = ("index.html", "app.js", "styles.css", "projects.html", "projects.js",
+SITE_FILES = ("index.html", "app.js", "working-drawings.html", "working-drawings.js", "styles.css", "projects.html", "projects.js",
               "projects-register.baseline.json", "assets/css/project-guide.css",
               "intake.html", "intake.js", "assets/css/blueprint-gallery.css",
               "system-map.html",
@@ -57,6 +57,7 @@ def checked_source(row, key, receipt, publication_day=None):
 
 # These are presentation categories, not a new operational classification authority.
 GROUPS = [
+    ("working-drawings", "Working Drawings"),
     ("drawings", "Drawings"),
     ("models", "Models & Analysis"),
     ("reports", "Reports & References"),
@@ -98,6 +99,8 @@ def company_key(company):
 def resource_group(row):
     slot = row.get("document_slot", "").casefold()
     category = row.get("category", "").casefold()
+    if category == "working_drawings":
+        return "working-drawings"
     if "folder" in slot or category == "source_folders":
         return "source-folders"
     if "drawing" in slot:
