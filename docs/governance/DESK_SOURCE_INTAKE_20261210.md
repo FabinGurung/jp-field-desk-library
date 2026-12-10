@@ -1,0 +1,5 @@
+# Desk source intake checkpoint — 2026-12-10
+
+The owner-directed residential project intake has been registered in the existing live identity and Desk resource workbooks. The source catalogue now includes nine permission-gated link records (two folders and seven original-source photographs), with matching Drive metadata receipts. Forty-six previously admitted catalogue receipts have been refreshed from actual Drive metadata, retaining their existing publication admission and source access classifications. No underlying original evidence or client-document bytes are stored in this repository.
+
+The existing authenticated Google Sheets publisher remains authoritative for the public presentation. Run normal pull-request QA and production publication/readback; do not claim deployment or exact source parity from this checkpoint alone. Original photographed drawings remain unverified as the current issue, and engineering release remains HOLD. No calculation engine, approval authority, site schema, or access policy changes are introduced.
