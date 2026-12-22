@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "NATIVE_GOOGLE_DOC_REVIEWED_PROJECTION",
+  "owner": "FabinGurung/jp-field-desk-library",
+  "document_title_prefix": "Memory Palace — jp-field-desk-library — LIVE V000001",
+  "source_mode": "authorized manual export; owner review required; no private source identifier in Git",
+  "baseline_ref": "main",
+  "first_verified_date": "2026-12-23",
+  "files": {
+    "site/memory-wall/index.html": {
+      "git_blob_sha": "e93c42a6e9e9ec053a690f088017be6fc103fbf1",
+      "final_newline": true,
+      "sha256": "3cbe36329c481762656aeba026f60f53271680ab8c6d499689db9902a7efac18"
+    },
+    "site/editing.html": {
+      "git_blob_sha": "31117698b79bd940c88c10e1d3546937112a4735",
+      "final_newline": true,
+      "sha256": "cd102dd044f0224d75714a811326cd0fee7c442f6b026b3e25a1aa9ac4700f74"
+    }
+  },
+  "approved_export_sha256": "1fb06feeb584bbdf47dade1e6cedf08ac2eebe27adac1a92d1051a0be95f1015"
+}
